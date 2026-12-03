@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NavEngine — Browser History &amp; Tab Cycle Engine</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong>NavEngine</strong>
+        <span class="brand-sub">Modular Browser Engine</span>
+      </div>
+      <div class="header-actions">
+        <span id="validationBadge" class="val-badge pass">PASS</span>
+        <button id="btnDemo" class="btn primary">Demo Mode</button>
+        <button id="btnReplay" class="btn">Time-Travel Replay</button>
+        <button id="btnQuit" class="btn">Quit Browser</button>
+        <button id="btnCrash" class="btn warn-btn">Simulate Crash</button>
+        <button id="btnInspectJson" class="btn">JSON State</button>
+        <button id="btnClearHistory" class="btn">Clear History</button>
+        <button id="btnReset" class="btn danger">Reset</button>
+      </div>
+    </header>
+
+    <!-- Time-Travel Replay Bar -->
+    <div id="replayBar" class="replay-bar hidden">
+      <span class="replay-tag">REPLAY MODE</span>
+      <button id="btnReplayStepBack" class="btn">◀ Step</button>
+      <button id="btnReplayPlay" class="btn primary">Play</button>
+      <button id="btnReplayStepFwd" class="btn">Step ▶</button>
+      <input id="replaySlider" type="range" min="0" max="0" value="0" />
+      <span id="replayLabel" class="replay-label">Step 0/0</span>
+      <button id="btnReplayExit" class="btn danger">Exit Replay</button>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tabbar">
+      <button id="btnPrevTab" class="icon-btn" title="Previous Tab (Alt+[)">‹</button>
+      <div id="tabStrip" class="tab-strip"></div>
+      <button id="btnNextTab" class="icon-btn" title="Next Tab (Alt+])">›</button>
+      <button id="btnNewTab" class="btn primary" title="Open New Tab">+ New Tab</button>
+      <button id="btnReopenTab" class="btn" title="Reopen Closed Tab (Alt+Shift+T)">↺ Reopen (0)</button>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+      <button id="btnBack" class="icon-btn" title="Back">←</button>
+      <button id="btnForward" class="icon-btn" title="Forward">→</button>
+      <form id="urlForm" class="url-form">
+        <input id="urlInput" type="text" placeholder="Enter URL or page name (e.g. google.com, youtube.com)..." autocomplete="off" />
+        <button type="submit" class="btn primary">Go</button>
+      </form>
+    </div>
+
+    <!-- Quick Visit Chips -->
+    <div id="quickChips" class="quick-chips">
+      <span class="muted">Quick Visit:</span>
+      <button class="chip" data-url="google.com">google.com</button>
+      <button class="chip" data-url="youtube.com">youtube.com</button>
+      <button class="chip" data-url="wikipedia.org">wikipedia.org</button>
+      <button class="chip" data-url="amazon.in">amazon.in</button>
+      <button class="chip" data-url="github.com">github.com</button>
+      <button class="chip" data-url="leetcode.com">leetcode.com</button>
+    </div>
+
+    <!-- Status Banner -->
+    <div id="statusBanner" class="status-banner ok">Engine initialized cleanly.</div>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <section id="pageView" class="page-view"></section>
+
+      <section class="inspector">
+        <div class="inspector-header">
+          <button class="inspector-tab active" data-tab="stacks">Navigation Stacks</button>
+          <button class="inspector-tab" data-tab="validation">Validation (12 Checks)</button>
+          <button class="inspector-tab" data-tab="log">Action Log</button>
+          <button class="inspector-tab" data-tab="tests">Automated Tests (16)</button>
+        </div>
+        <div id="inspectorBody" class="inspector-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Browser Closed / Crash Screen -->
+  <div id="closedScreen" class="overlay hidden">
+    <div class="modal-card">
+      <h2>Browser Closed</h2>
+      <p id="closedScreenMsg"></p>
+      <button id="btnRelaunch" class="btn primary">Relaunch NavEngine</button>
+    </div>
+  </div>
+
+  <!-- Selective Session Recovery Modal -->
+  <div id="recoveryModal" class="overlay hidden">
+    <div class="modal-card wide">
+      <h2>Session Recovery</h2>
+      <p id="recoverySubtitle" class="muted"></p>
+      <div id="recoveryList" class="recovery-list"></div>
+      <div class="modal-actions">
+        <button id="btnStartFresh" class="btn">Start Fresh</button>
+        <button id="btnRecoverSelected" class="btn primary">Restore Selected Tabs</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON State Modal -->
+  <div id="jsonModal" class="overlay hidden">
+    <div class="modal-card wide">
+      <div class="toolbar-row">
+        <h3>Live Engine State (JSON)</h3>
+        <button id="btnCloseJson" class="btn">Close</button>
+      </div>
+      <pre id="jsonOutput" class="json-pre"></pre>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

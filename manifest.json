@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "NavEngine — Live Chrome Stack & Tab Inspector",
+  "version": "1.0.0",
+  "description": "Real-time LIFO history stack inspector, 12-invariant validator, and session logger for live Google Chrome tabs.",
+  "permissions": ["tabs", "sidePanel", "storage"],
+  "action": {
+    "default_title": "Open NavEngine Side Panel"
+  },
+  "side_panel": {
+    "default_path": "extension/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "extension/background.js"
+  }
+}
