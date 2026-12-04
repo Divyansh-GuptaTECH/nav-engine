@@ -167,11 +167,11 @@ export class UIController {
   }
 
   _initTheme() {
-    let saved = 'light';
+    let saved = 'dark';
     try {
-      saved = localStorage.getItem('navengine_theme') || 'light';
+      saved = localStorage.getItem('navengine_theme') || 'dark';
     } catch {
-      saved = 'light';
+      saved = 'dark';
     }
     this._applyTheme(saved);
   }

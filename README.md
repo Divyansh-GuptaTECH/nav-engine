@@ -14,6 +14,7 @@ nav-engine/
 ├── index.html
 ├── manifest.json            # Manifest V3 Chrome Extension config
 ├── css/styles.css
+├── css/theme-pro.css         # Pro theme: dark dev-tool + glass + Arc tabs
 ├── js/
 │   ├── PageStack.js         # LIFO stack (~50 lines)
 │   ├── Tab.js               # Isolated tab model (~65 lines)
@@ -23,6 +24,7 @@ nav-engine/
 │   ├── BrowserEngine.js     # Core engine (~310 lines)
 │   ├── ReplayController.js  # Time-Travel Replay (~105 lines)
 │   ├── TestRunner.js        # 16 automated tests (~220 lines)
+│   ├── CommandPalette.js    # Ctrl/Cmd+K command palette
 │   ├── UIController.js      # DOM controller (~350 lines)
 │   └── main.js              # Entry point (~12 lines)
 └── extension/

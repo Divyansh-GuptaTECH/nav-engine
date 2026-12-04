@@ -1,5 +1,6 @@
 import { BrowserEngine } from './BrowserEngine.js';
 import { UIController } from './UIController.js';
+import { initCommandPalette } from './CommandPalette.js';
 
 // Boot NavEngine with localStorage persistence + Quit/Crash Recovery check
 const engine = new BrowserEngine({
@@ -9,3 +10,5 @@ const engine = new BrowserEngine({
 });
 
 new UIController(engine);
+
+initCommandPalette();
