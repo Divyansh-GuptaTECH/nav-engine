@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,113 +8,227 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <strong>NavEngine</strong>
-        <span class="brand-sub">Modular Browser Engine</span>
+    <!-- Top Utility Bar -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 12 12 17 22 12"></polyline>
+            <polyline points="2 17 12 22 22 17"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">NavEngine</span>
+          <span class="brand-subtitle">Browser History &amp; Tab Cycle Engine</span>
+        </div>
+        <button id="validationBadge" class="val-pill pass" title="Click to inspect all 12 live invariants">
+          <span class="val-dot"></span>
+          <span id="validationBadgeText">PASS · 12/12</span>
+        </button>
       </div>
-      <div class="header-actions">
-        <span id="validationBadge" class="val-badge pass">PASS</span>
-        <button id="btnDemo" class="btn primary">Demo Mode</button>
-        <button id="btnReplay" class="btn">Time-Travel Replay</button>
-        <button id="btnQuit" class="btn">Quit Browser</button>
-        <button id="btnCrash" class="btn warn-btn">Simulate Crash</button>
-        <button id="btnInspectJson" class="btn">JSON State</button>
-        <button id="btnClearHistory" class="btn">Clear History</button>
-        <button id="btnReset" class="btn danger">Reset</button>
+
+      <div class="header-controls">
+        <button id="btnDemo" class="btn btn-primary" title="Run automated interactive demo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span>Demo Mode</span>
+        </button>
+
+        <button id="btnReplay" class="btn btn-soft" title="Scrub through every logged action step-by-step">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>Time-Travel</span>
+        </button>
+
+        <!-- Clean Session & Tools Dropdown -->
+        <div class="dropdown" id="sessionDropdown">
+          <button id="btnSessionMenu" class="btn btn-outline" aria-haspopup="true" aria-expanded="false">
+            <span>Session &amp; Tools</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="dropdown-menu hidden" id="sessionMenu">
+            <button id="btnQuit" class="menu-item">
+              <span class="menu-dot blue"></span>
+              <div><strong>Quit Browser</strong><small>Save snapshot &amp; test recovery</small></div>
+            </button>
+            <button id="btnCrash" class="menu-item">
+              <span class="menu-dot amber"></span>
+              <div><strong>Simulate Crash</strong><small>Trigger unexpected crash recovery</small></div>
+            </button>
+            <div class="menu-divider"></div>
+            <button id="btnInspectJson" class="menu-item">
+              <span class="menu-dot slate"></span>
+              <div><strong>Inspect State JSON</strong><small>View complete engine snapshot</small></div>
+            </button>
+            <button id="btnClearHistory" class="menu-item">
+              <span class="menu-dot slate"></span>
+              <div><strong>Clear Active Tab History</strong><small>Wipe Back &amp; Forward stacks only</small></div>
+            </button>
+            <div class="menu-divider"></div>
+            <button id="btnReset" class="menu-item danger">
+              <span class="menu-dot red"></span>
+              <div><strong>Reset Browser</strong><small>Erase all tabs, stacks &amp; logs</small></div>
+            </button>
+          </div>
+        </div>
+
+        <button id="btnThemeToggle" class="icon-circle" title="Switch Light / Dark theme" aria-label="Toggle theme">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="themeIconMoon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
       </div>
     </header>
 
-    <!-- Time-Travel Replay Bar -->
+    <!-- Time-Travel Replay Ribbon -->
     <div id="replayBar" class="replay-bar hidden">
-      <span class="replay-tag">REPLAY MODE</span>
-      <button id="btnReplayStepBack" class="btn">◀ Step</button>
-      <button id="btnReplayPlay" class="btn primary">Play</button>
-      <button id="btnReplayStepFwd" class="btn">Step ▶</button>
-      <input id="replaySlider" type="range" min="0" max="0" value="0" />
-      <span id="replayLabel" class="replay-label">Step 0/0</span>
-      <button id="btnReplayExit" class="btn danger">Exit Replay</button>
+      <div class="replay-left">
+        <span class="replay-badge">REPLAY</span>
+        <button id="btnReplayStepBack" class="btn btn-xs" title="Previous step">◀</button>
+        <button id="btnReplayPlay" class="btn btn-xs btn-primary">Play</button>
+        <button id="btnReplayStepFwd" class="btn btn-xs" title="Next step">▶</button>
+        <select id="replaySpeed" class="speed-select" aria-label="Replay speed">
+          <option value="1100">0.75x</option>
+          <option value="750" selected>1x</option>
+          <option value="380">2x</option>
+        </select>
+      </div>
+      <div class="replay-center">
+        <input id="replaySlider" type="range" min="0" max="0" value="0" />
+        <span id="replayLabel" class="replay-label">Step 0 / 0</span>
+      </div>
+      <button id="btnReplayExit" class="btn btn-xs btn-danger-soft">Exit Replay</button>
     </div>
 
-    <!-- Tab Bar -->
-    <div class="tabbar">
-      <button id="btnPrevTab" class="icon-btn" title="Previous Tab (Alt+[)">‹</button>
-      <div id="tabStrip" class="tab-strip"></div>
-      <button id="btnNextTab" class="icon-btn" title="Next Tab (Alt+])">›</button>
-      <button id="btnNewTab" class="btn primary" title="Open New Tab">+ New Tab</button>
-      <button id="btnReopenTab" class="btn" title="Reopen Closed Tab (Alt+Shift+T)">↺ Reopen (0)</button>
-    </div>
-
-    <!-- Navigation Bar -->
-    <div class="navbar">
-      <button id="btnBack" class="icon-btn" title="Back">←</button>
-      <button id="btnForward" class="icon-btn" title="Forward">→</button>
-      <form id="urlForm" class="url-form">
-        <input id="urlInput" type="text" placeholder="Enter URL or page name (e.g. google.com, youtube.com)..." autocomplete="off" />
-        <button type="submit" class="btn primary">Go</button>
-      </form>
-    </div>
-
-    <!-- Quick Visit Chips -->
-    <div id="quickChips" class="quick-chips">
-      <span class="muted">Quick Visit:</span>
-      <button class="chip" data-url="google.com">google.com</button>
-      <button class="chip" data-url="youtube.com">youtube.com</button>
-      <button class="chip" data-url="wikipedia.org">wikipedia.org</button>
-      <button class="chip" data-url="amazon.in">amazon.in</button>
-      <button class="chip" data-url="github.com">github.com</button>
-      <button class="chip" data-url="leetcode.com">leetcode.com</button>
-    </div>
-
-    <!-- Status Banner -->
-    <div id="statusBanner" class="status-banner ok">Engine initialized cleanly.</div>
-
-    <!-- Main Workspace -->
-    <main class="workspace">
-      <section id="pageView" class="page-view"></section>
-
-      <section class="inspector">
-        <div class="inspector-header">
-          <button class="inspector-tab active" data-tab="stacks">Navigation Stacks</button>
-          <button class="inspector-tab" data-tab="validation">Validation (12 Checks)</button>
-          <button class="inspector-tab" data-tab="log">Action Log</button>
-          <button class="inspector-tab" data-tab="tests">Automated Tests (16)</button>
+    <!-- Desktop Browser Window Frame -->
+    <section class="browser-window">
+      <!-- Window Chrome + Tab Strip -->
+      <div class="chrome-top">
+        <div class="traffic-lights" aria-hidden="true">
+          <span class="tl red"></span>
+          <span class="tl yellow"></span>
+          <span class="tl green"></span>
         </div>
-        <div id="inspectorBody" class="inspector-body"></div>
-      </section>
-    </main>
+
+        <div class="tab-cycle-group">
+          <button id="btnPrevTab" class="chrome-icon-btn" title="Previous Tab (Alt+[)" aria-label="Previous Tab">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button id="btnNextTab" class="chrome-icon-btn" title="Next Tab (Alt+])" aria-label="Next Tab">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <div id="tabStrip" class="tab-strip" role="tablist"></div>
+
+        <div class="tab-right-actions">
+          <button id="btnNewTab" class="chrome-icon-btn new-tab-btn" title="Open New Tab" aria-label="Open New Tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <button id="btnReopenTab" class="reopen-pill" title="Reopen Closed Tab (Alt+Shift+T)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+            <span id="reopenLabel">Reopen (0)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Address Toolbar -->
+      <div class="browser-toolbar">
+        <div class="nav-arrows">
+          <button id="btnBack" class="nav-btn" title="Back (pop from Back Stack)" aria-label="Back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <button id="btnForward" class="nav-btn" title="Forward (pop from Forward Stack)" aria-label="Forward">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+
+        <form id="urlForm" class="omnibox">
+          <span class="omnibox-prefix" title="Simulated NavEngine Protocol">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>sim://</span>
+          </span>
+          <input id="urlInput" type="text" placeholder="Type any URL or page identifier (e.g. google.com, github.com) and press Enter…" autocomplete="off" />
+          <button type="submit" class="go-btn">Go</button>
+        </form>
+      </div>
+
+      <!-- Bookmarks / Quick-Visit Strip + Live Status Toast -->
+      <div class="bookmarks-bar">
+        <div id="quickChips" class="quick-chips">
+          <span class="bookmarks-label">Bookmarks</span>
+          <button class="bm-chip" data-url="google.com"><span class="bm-dot" style="background:#4285f4"></span>google.com</button>
+          <button class="bm-chip" data-url="youtube.com"><span class="bm-dot" style="background:#ef4444"></span>youtube.com</button>
+          <button class="bm-chip" data-url="wikipedia.org"><span class="bm-dot" style="background:#64748b"></span>wikipedia.org</button>
+          <button class="bm-chip" data-url="amazon.in"><span class="bm-dot" style="background:#f59e0b"></span>amazon.in</button>
+          <button class="bm-chip" data-url="github.com"><span class="bm-dot" style="background:#1e293b"></span>github.com</button>
+          <button class="bm-chip" data-url="leetcode.com"><span class="bm-dot" style="background:#eab308"></span>leetcode.com</button>
+        </div>
+        <div id="statusBanner" class="status-pill ok">Engine initialized cleanly.</div>
+      </div>
+
+      <!-- Simulated Page Viewport -->
+      <div id="pageView" class="page-viewport"></div>
+    </section>
+
+    <!-- DevTools Engine Inspector -->
+    <section class="devtools-card">
+      <div class="devtools-tabs" role="tablist">
+        <button class="inspector-tab active" data-tab="stacks">
+          <span>Navigation Stacks</span>
+          <span id="badgeStacks" class="tab-count">0</span>
+        </button>
+        <button class="inspector-tab" data-tab="validation">
+          <span>Consistency Validator</span>
+          <span id="badgeVal" class="tab-count pass">12/12</span>
+        </button>
+        <button class="inspector-tab" data-tab="log">
+          <span>Action Log</span>
+          <span id="badgeLog" class="tab-count">1</span>
+        </button>
+        <button class="inspector-tab" data-tab="tests">
+          <span>Automated Tests</span>
+          <span id="badgeTests" class="tab-count">16</span>
+        </button>
+        <button class="inspector-tab" data-tab="guide">
+          <span>How LIFO Stacks Work</span>
+        </button>
+      </div>
+      <div id="inspectorBody" class="devtools-body"></div>
+    </section>
   </div>
 
-  <!-- Browser Closed / Crash Screen -->
+  <!-- Browser Closed / Crash Overlay -->
   <div id="closedScreen" class="overlay hidden">
-    <div class="modal-card">
-      <h2>Browser Closed</h2>
-      <p id="closedScreenMsg"></p>
-      <button id="btnRelaunch" class="btn primary">Relaunch NavEngine</button>
+    <div class="modal-card center">
+      <div class="modal-icon" id="closedScreenIcon">⏻</div>
+      <h2 id="closedScreenTitle">Browser Closed</h2>
+      <p id="closedScreenMsg" class="muted"></p>
+      <button id="btnRelaunch" class="btn btn-primary btn-lg">Relaunch NavEngine</button>
     </div>
   </div>
 
   <!-- Selective Session Recovery Modal -->
   <div id="recoveryModal" class="overlay hidden">
     <div class="modal-card wide">
-      <h2>Session Recovery</h2>
-      <p id="recoverySubtitle" class="muted"></p>
+      <div class="modal-header">
+        <div>
+          <h2>Session Recovery</h2>
+          <p id="recoverySubtitle" class="muted"></p>
+        </div>
+      </div>
       <div id="recoveryList" class="recovery-list"></div>
       <div class="modal-actions">
-        <button id="btnStartFresh" class="btn">Start Fresh</button>
-        <button id="btnRecoverSelected" class="btn primary">Restore Selected Tabs</button>
+        <button id="btnStartFresh" class="btn btn-outline">Start Fresh</button>
+        <button id="btnRecoverSelected" class="btn btn-primary">Restore Selected Tabs</button>
       </div>
     </div>
   </div>
 
-  <!-- JSON State Modal -->
+  <!-- JSON State Inspector Modal -->
   <div id="jsonModal" class="overlay hidden">
     <div class="modal-card wide">
-      <div class="toolbar-row">
-        <h3>Live Engine State (JSON)</h3>
-        <button id="btnCloseJson" class="btn">Close</button>
+      <div class="modal-header">
+        <h3>Complete Engine State (JSON)</h3>
+        <button id="btnCloseJson" class="btn btn-outline btn-xs">Close</button>
       </div>
       <pre id="jsonOutput" class="json-pre"></pre>
     </div>

@@ -4,47 +4,97 @@
   <meta charset="UTF-8" />
   <title>NavEngine Live Chrome Inspector</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; padding: 12px; background: #f6f8fb; color: #162033; font-size: 13px; }
-    .card { background: #fff; border: 1px solid #dfe5ef; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      margin: 0;
+      padding: 12px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 13px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
     .pass { background: #dcfce7; color: #15803d; }
     .fail { background: #fee2e2; color: #b91c1c; }
-    .btn { border: 1px solid #dfe5ef; background: #fff; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    .btn:hover { background: #eff6ff; }
-    .item { padding: 6px 8px; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 5px; font-family: monospace; font-size: 12px; word-break: break-all; }
+    .btn {
+      flex: 1;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 7px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .btn:hover { background: #eff6ff; border-color: #bfdbfe; color: #2563eb; }
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .item {
+      padding: 7px 9px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 8px;
+      margin-top: 5px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 11.5px;
+      word-break: break-all;
+    }
     .muted { color: #64748b; font-size: 12px; }
   </style>
 </head>
 <body>
   <div class="card row">
-    <div><strong>NavEngine Live Chrome</strong><div class="muted">Real Chrome Tabs → BrowserEngine</div></div>
+    <div>
+      <strong style="font-size:14px;">NavEngine Live</strong>
+      <div class="muted">Real Chrome Tabs → BrowserEngine</div>
+    </div>
     <span id="extValBadge" class="badge pass">PASS</span>
   </div>
 
   <div class="card row">
-    <button id="extBack" class="btn">← Chrome Back</button>
-    <button id="extForward" class="btn">Chrome Forward →</button>
+    <button id="extBack" class="btn">← Back</button>
+    <button id="extForward" class="btn">Forward →</button>
     <button id="extNewTab" class="btn">+ Tab</button>
   </div>
 
   <div class="card">
-    <strong>Active Tab</strong>
+    <div class="label">Active Chrome Tab</div>
     <div id="extCurrent" class="item">Loading Chrome tabs...</div>
   </div>
 
   <div class="card">
-    <strong>Tracked Back Stack (LIFO)</strong>
+    <div class="label">Tracked Back Stack (LIFO)</div>
     <div id="extBackStack"></div>
   </div>
 
   <div class="card">
-    <strong>Tracked Forward Stack (LIFO)</strong>
+    <div class="label">Tracked Forward Stack (LIFO)</div>
     <div id="extForwardStack"></div>
   </div>
 
   <div class="card">
-    <strong>Recent Live Chrome Actions</strong>
+    <div class="label">Recent Live Chrome Actions</div>
     <div id="extLog"></div>
   </div>
 
